@@ -11,6 +11,9 @@ SoundFile som_sensor_3;
 SoundFile som_sensor_4;
 
 
+//Som coracao
+SoundFile som_sensor_cap;
+
 //Industrial
 SoundFile som_sensor_1_i;
 SoundFile som_sensor_2_i;
@@ -39,6 +42,9 @@ void setup() {
   som_sensor_4 = new SoundFile(this, "exp_vento.wav");
   som_sensor_4.loop();
   
+  //SOM Coracao
+  som_sensor_cap = new SoundFile(this, "exp_batimento_cardiaco.wav");
+  som_sensor_cap.loop();
   
   //TODO REFERENCIAR OS SONS INDUSTRIAIS
   //SOM 1
@@ -85,14 +91,14 @@ void draw() {
   text("Sensor 3: " + dists[2] + " cm", 50, 200);
   text("Sensor 4: " + dists[3] + " cm", 50, 250);
   text("Sensor Capacitivo: " + dists[4], 50, 300);
-  
+
   
   
   //VOLUME NATUREZA 
-  float volume_som_1 = map(dists[0], 1, 200, 1.0, 0.001);
-  float volume_som_2 = map(dists[1], 1, 200, 1.0, 0.001);
-  float volume_som_3 = map(dists[2], 1, 200, 1.0, 0.001);
-  float volume_som_4 = map(dists[3], 1, 200, 1.0, 0.001);
+  float volume_som_1 = map(dists[0], 200, 1, 1.0, 0.001);
+  float volume_som_2 = map(dists[1], 200, 1, 1.0, 0.001);
+  float volume_som_3 = map(dists[2], 200, 1, 1.0, 0.001);
+  float volume_som_4 = map(dists[3], 200, 1, 1.0, 0.001);
   
   //VOLUME INDUSTRIAL
   float volume_som_1_i = map(dists[0], 1 , 200, 1.0, 0.001);
@@ -101,15 +107,15 @@ void draw() {
   float volume_som_4_i = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 0.0, 1.0);
-   volume_som_2 = constrain(volume_som_2, 0.0, 1.0);
-   volume_som_3 = constrain(volume_som_3, 0.0, 1.0);
-   volume_som_4 = constrain(volume_som_4, 0.0, 1.0);
+   volume_som_1 = constrain(volume_som_1, 0.0, 0.5);
+   volume_som_2 = constrain(volume_som_2, 0.0, 0.5);
+   volume_som_3 = constrain(volume_som_3, 0.0, 0.5);
+   volume_som_4 = constrain(volume_som_4, 0.0, 0.5);
    
-   volume_som_1_i = constrain(volume_som_1_i, 0.0, 1.0);
-   volume_som_1_i = constrain(volume_som_1_i, 0.0, 1.0);
-   volume_som_1_i = constrain(volume_som_1_i, 0.0, 1.0);
-   volume_som_1_i = constrain(volume_som_1_i, 0.0, 1.0);
+   volume_som_1_i = constrain(volume_som_1_i, 0.0, 0.5);
+   volume_som_2_i = constrain(volume_som_2_i, 0.0, 0.5);
+   volume_som_3_i = constrain(volume_som_3_i, 0.0, 0.5);
+   volume_som_4_i = constrain(volume_som_4_i, 0.0, 0.5);
    
    
    som_sensor_1.amp(volume_som_1);
@@ -122,6 +128,10 @@ void draw() {
    som_sensor_2_i.amp(volume_som_2_i);
    som_sensor_3_i.amp(volume_som_3_i);
    som_sensor_4_i.amp(volume_som_4_i);
+   
+   som_sensor_cap.amp(10);
   //SOM
+  
+  
   
 }  
