@@ -1,5 +1,6 @@
 import processing.serial.*;
 import processing.sound.*;
+import beads.*;
 
 Serial porta;
 int[] dists = new int[5];
@@ -11,14 +12,19 @@ SoundFile som_sensor_3;
 SoundFile som_sensor_4;
 
 
+
+//som void
+SoundFile som_void;
+
+
 //Som coracao
 SoundFile som_sensor_cap;
 
 //Industrial
-SoundFile som_sensor_1_i;
-SoundFile som_sensor_2_i;
-SoundFile som_sensor_3_i;
-SoundFile som_sensor_4_i;
+//SoundFile som_sensor_1_i;
+//SoundFile som_sensor_2_i;
+//SoundFile som_sensor_3_i;
+//SoundFile som_sensor_4_i;
 
 void setup() {
   
@@ -48,17 +54,21 @@ void setup() {
   
   //TODO REFERENCIAR OS SONS INDUSTRIAIS
   //SOM 1
-  som_sensor_1_i = new SoundFile(this,  "exp_luz.wav");
-  som_sensor_1_i.loop();
   
-  som_sensor_2_i = new SoundFile(this,  "exp_serra.wav");
-  som_sensor_2_i.loop();
+  som_void = new SoundFile (this, "void.wav");
+  som_void.loop();
   
-  som_sensor_3_i = new SoundFile(this,  "exp_martelo.wav");
-  som_sensor_3_i.loop();
+  //som_sensor_1_i = new SoundFile(this,  "exp_luz.wav");
+  //som_sensor_1_i.loop();
   
-  som_sensor_4_i = new SoundFile(this,  "exp_maquina.wav");
-  som_sensor_4_i.loop();
+//  som_sensor_2_i = new SoundFile(this,  "exp_serra.wav");
+  //som_sensor_2_i.loop();
+  
+ // som_sensor_3_i = new SoundFile(this,  "exp_martelo.wav");
+  //som_sensor_3_i.loop();
+  
+  //som_sensor_4_i = new SoundFile(this,  "exp_maquina.wav");
+  //som_sensor_4_i.loop();
   
   
  
@@ -101,21 +111,21 @@ void draw() {
   float volume_som_4 = map(dists[3], 200, 1, 1.0, 0.001);
   
   //VOLUME INDUSTRIAL
-  float volume_som_1_i = map(dists[0], 1 , 200, 1.0, 0.001);
-  float volume_som_2_i = map(dists[1], 1 , 200, 1.0, 0.001);
-  float volume_som_3_i = map(dists[2], 1 , 200, 1.0, 0.001);
-  float volume_som_4_i = map(dists[3], 1 , 200, 1.0, 0.001);
+  float volume_som_void = map(dists[0], 1 , 200, 1.0, 0.001);
+  float volume_som_void_1 = map(dists[1], 1 , 200, 1.0, 0.001);
+  float volume_som_void_2 = map(dists[2], 1 , 200, 1.0, 0.001);
+  float volume_som_void_3 = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 0.0, 0.5);
-   volume_som_2 = constrain(volume_som_2, 0.0, 0.5);
-   volume_som_3 = constrain(volume_som_3, 0.0, 0.5);
-   volume_som_4 = constrain(volume_som_4, 0.0, 0.5);
+   volume_som_1 = constrain(volume_som_1, 0.0, 1);
+   volume_som_2 = constrain(volume_som_2, 0.0, 1);
+   volume_som_3 = constrain(volume_som_3, 0.0, 1);
+   volume_som_4 = constrain(volume_som_4, 0.0, 1);
    
-   volume_som_1_i = constrain(volume_som_1_i, 0.0, 0.5);
-   volume_som_2_i = constrain(volume_som_2_i, 0.0, 0.5);
-   volume_som_3_i = constrain(volume_som_3_i, 0.0, 0.5);
-   volume_som_4_i = constrain(volume_som_4_i, 0.0, 0.5);
+   volume_som_void = constrain(volume_som_void, 1, 0);
+   volume_som_void_1 = constrain(volume_som_void, 1, 0);
+   volume_som_void_2 = constrain(volume_som_void, 1, 0);
+   volume_som_void_3 = constrain(volume_som_void, 1, 0);
    
    
    som_sensor_1.amp(volume_som_1);
@@ -124,12 +134,21 @@ void draw() {
    som_sensor_4.amp(volume_som_4);
    
    
-   som_sensor_1_i.amp(volume_som_1_i);
-   som_sensor_2_i.amp(volume_som_2_i);
-   som_sensor_3_i.amp(volume_som_3_i);
-   som_sensor_4_i.amp(volume_som_4_i);
+   som_void.amp(volume_som_void);
+   som_void.amp(volume_som_void_1);
+   som_void.amp(volume_som_void_2);
+   som_void.amp(volume_som_void_3);
    
-   som_sensor_cap.amp(10);
+   som_sensor_cap.amp(5);
+   
+   float cap_sensor_rate = map(dists[4], 1, 17, 1, 4);
+   
+   som_sensor_cap.rate(cap_sensor_rate);
+ 
+   
+   //Func para os channels 
+   //https://processing.org/reference/libraries/sound/MultiChannel_availableChannels_.html
+   //print(MultiChannel.availableChannels());
   //SOM
   
   
