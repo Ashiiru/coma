@@ -40,24 +40,28 @@ SoundFile som_sensor_cap_2;
    
 
 void setup() {
-  
+  Sound.list();
   size(1920, 1080);
   porta = new Serial(this, Serial.list()[0], 9600);
   porta.bufferUntil('\n');
   
   //SOM 1
+  MultiChannel.activeChannel(2);
   som_sensor_1 = new SoundFile(this, "exp_agua.wav");
   som_sensor_1.loop();
   
   //SOM 2
+  MultiChannel.activeChannel(2);
   som_sensor_2 = new SoundFile(this, "exp_grilos.wav");
   som_sensor_2.loop();
   
   //SOM 3
+  MultiChannel.activeChannel(2);
   som_sensor_3 = new SoundFile(this, "exp_passaros.wav");
   som_sensor_3.loop();
   
   //SOM 4
+  MultiChannel.activeChannel(2);
   som_sensor_4 = new SoundFile(this, "exp_vento.wav");
   som_sensor_4.loop();
   
@@ -120,6 +124,7 @@ void draw() {
     time_play_start = millis();
     time_play = 0;
     som_sensor_cap.rate(rate_cap_sensor_mapped);
+    MultiChannel.activeChannel(1);
     som_sensor_cap.play();
     time_interval_play = delay_cap_sensor_mapped;
     print("toquei");
@@ -162,15 +167,15 @@ void draw() {
   float volume_som_void_3 = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 0, 0);
-   volume_som_2 = constrain(volume_som_2, 1, 1); //GRILOS 
+   volume_som_1 = constrain(volume_som_1, 0, 0); //AGUA
+   volume_som_2 = constrain(volume_som_2, 0, 0); //GRILOS 
    volume_som_3 = constrain(volume_som_3, 0, 0); //LIMPAR PASSAROS RUIDO
    volume_som_4 = constrain(volume_som_4, 0, 0); //BAIXAR VOLUME DA AGUA 
    
-   volume_som_void = constrain(volume_som_void, 0, 0);
-   volume_som_void_1 = constrain(volume_som_void, 0, 0);
-   volume_som_void_2 = constrain(volume_som_void, 0, 0);
-   volume_som_void_3 = constrain(volume_som_void, 0, 0);
+   volume_som_void = constrain(volume_som_void, 5, 5);
+   volume_som_void_1 = constrain(volume_som_void, 5, 5);
+   volume_som_void_2 = constrain(volume_som_void, 5, 5);
+   volume_som_void_3 = constrain(volume_som_void, 5, 5);
    
    
    som_sensor_1.amp(volume_som_1);
