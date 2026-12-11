@@ -1,6 +1,19 @@
+import net.beadsproject.beads.analysis.*;
+import net.beadsproject.beads.analysis.featureextractors.*;
+import net.beadsproject.beads.analysis.segmenters.*;
+import net.beadsproject.beads.core.*;
+import net.beadsproject.beads.core.io.*;
+import net.beadsproject.beads.data.audiofile.*;
+import net.beadsproject.beads.data.*;
+import net.beadsproject.beads.data.buffers.*;
+import net.beadsproject.beads.events.*;
+import net.beadsproject.beads.ugens.*;
+import org.jaudiolibs.beads.*;
+
+
 import processing.serial.*;
 import processing.sound.*;
-import beads.*;
+
 
 Serial porta;
 int[] dists = new int[5];
@@ -18,7 +31,9 @@ SoundFile som_void;
 
 
 //Som coracao
+
 SoundFile som_sensor_cap;
+
 
 //Industrial
 //SoundFile som_sensor_1_i;
@@ -49,7 +64,7 @@ void setup() {
   som_sensor_4.loop();
   
   //SOM Coracao
-  som_sensor_cap = new SoundFile(this, "exp_batimento_cardiaco.wav");
+  som_sensor_cap = new SoundFile(this, "TUM.wav");
   som_sensor_cap.loop();
   
   //TODO REFERENCIAR OS SONS INDUSTRIAIS
@@ -143,7 +158,10 @@ void draw() {
    
    float cap_sensor_rate = map(dists[4], 1, 17, 1, 4);
    
+   
+   
    som_sensor_cap.rate(cap_sensor_rate);
+   //som_sensor_cap.rate(cap_sensor_rate);
  
    
    //Func para os channels 
