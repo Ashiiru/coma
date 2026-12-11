@@ -62,7 +62,7 @@ void setup() {
   som_sensor_4.loop();
   
   //SOM Coracao
-  som_sensor_cap = new SoundFile(this, "TUNTUN_V2.wav");
+  som_sensor_cap = new SoundFile(this, "exp_batimento_cardiaco_11_12.wav");
   
  // som_sensor_cap_2 = new SoundFile(this, "TUM_2.wav");
   
@@ -113,7 +113,7 @@ float time_play_start = 0;
 void draw() {
   
   time_play = millis() - time_play_start;
-  float delay_cap_sensor_mapped = map(dists[4], 1 ,17 , 50, 1);
+  float delay_cap_sensor_mapped = map(dists[4], 1 ,17 , 1200, 1);
   float rate_cap_sensor_mapped = map(dists[4], 1 ,17 , 1, 3);
   
   if (time_play >= time_interval_play){
@@ -162,15 +162,15 @@ void draw() {
   float volume_som_void_3 = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 0.0, 1);
-   volume_som_2 = constrain(volume_som_2, 0.0, 1);
-   volume_som_3 = constrain(volume_som_3, 0.0, 1);
-   volume_som_4 = constrain(volume_som_4, 0.0, 1);
+   volume_som_1 = constrain(volume_som_1, 0, 0);
+   volume_som_2 = constrain(volume_som_2, 1, 1); //GRILOS 
+   volume_som_3 = constrain(volume_som_3, 0, 0); //LIMPAR PASSAROS RUIDO
+   volume_som_4 = constrain(volume_som_4, 0, 0); //BAIXAR VOLUME DA AGUA 
    
-   volume_som_void = constrain(volume_som_void, 1, 0);
-   volume_som_void_1 = constrain(volume_som_void, 1, 0);
-   volume_som_void_2 = constrain(volume_som_void, 1, 0);
-   volume_som_void_3 = constrain(volume_som_void, 1, 0);
+   volume_som_void = constrain(volume_som_void, 0, 0);
+   volume_som_void_1 = constrain(volume_som_void, 0, 0);
+   volume_som_void_2 = constrain(volume_som_void, 0, 0);
+   volume_som_void_3 = constrain(volume_som_void, 0, 0);
    
    
    som_sensor_1.amp(volume_som_1);
@@ -184,7 +184,7 @@ void draw() {
    som_void.amp(volume_som_void_2);
    som_void.amp(volume_som_void_3);
    
-   som_sensor_cap.amp(5);
+   som_sensor_cap.amp(1);
   // som_sensor_cap_2.amp(5);
   
  
