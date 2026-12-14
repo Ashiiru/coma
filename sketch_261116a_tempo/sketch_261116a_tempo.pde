@@ -32,6 +32,7 @@ SoundFile som_sensor_cap_2;
 //SoundFile som_sensor_3_i;
 //SoundFile som_sensor_4_i;
 
+float new_rate = 1;
 
   //TIMER
    float time_interval_play_2 = 2000;
@@ -74,7 +75,7 @@ void setup() {
   //TODO REFERENCIAR OS SONS INDUSTRIAIS
   //SOM 1
   
-  som_void = new SoundFile (this, "void.wav");
+  som_void = new SoundFile (this, "void_v2.wav");
   som_void.loop();
   
   //som_sensor_1_i = new SoundFile(this,  "exp_luz.wav");
@@ -117,16 +118,30 @@ float time_play_start = 0;
 void draw() {
   
   time_play = millis() - time_play_start;
-  float delay_cap_sensor_mapped = map(dists[4], 1 ,17 , 1200, 1);
-  float rate_cap_sensor_mapped = map(dists[4], 1 ,17 , 1, 3);
+  float delay_cap_sensor_constrained = constrain(dists[4], 15, 40);
+  float delay_cap_sensor_mapped = map(delay_cap_sensor_constrained, 15 ,20 , 1200, 800);
+  float rate_cap_sensor_mapped = map(delay_cap_sensor_constrained, 15 ,40 , 1, 3);
+  
+  boolean constrained_greater_than_15 = false;
+  
+  if (delay_cap_sensor_constrained > 15){
+  constrained_greater_than_15 = true;
+  time_interval_play = 400;
+  new_rate = 1.9;
+  
+  }
+  if(delay_cap_sensor_constrained <= 15){
+  constrained_greater_than_15 = false;
+  time_interval_play = 1200;
+  new_rate = 1;
+  }
   
   if (time_play >= time_interval_play){
     time_play_start = millis();
     time_play = 0;
-    som_sensor_cap.rate(rate_cap_sensor_mapped);
+    som_sensor_cap.rate(new_rate);
     MultiChannel.activeChannel(1);
     som_sensor_cap.play();
-    time_interval_play = delay_cap_sensor_mapped;
     print("toquei");
   }
    
@@ -152,6 +167,7 @@ void draw() {
   text("Sensor 4: " + dists[3] + " cm", 50, 250);
   text("Sensor Capacitivo: " + dists[4], 50, 300);
   text("Sensor Capacitivo Mapped delay: " + time_interval_play, 50, 350);
+  text("Sensor Capacitivo Constrained: " + delay_cap_sensor_constrained, 50, 400);
   
   
   //VOLUME NATUREZA 
@@ -160,6 +176,7 @@ void draw() {
   float volume_som_3 = map(dists[2], 200, 1, 1.0, 0.001);
   float volume_som_4 = map(dists[3], 200, 1, 1.0, 0.001);
   
+  
   //VOLUME INDUSTRIAL
   float volume_som_void = map(dists[0], 1 , 200, 1.0, 0.001);
   float volume_som_void_1 = map(dists[1], 1 , 200, 1.0, 0.001);
@@ -167,15 +184,15 @@ void draw() {
   float volume_som_void_3 = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 1, 0); //AGUA
-   volume_som_2 = constrain(volume_som_2, 1, 0); //GRILOS 
-   volume_som_3 = constrain(volume_som_3, 1, 0); //LIMPAR PASSAROS RUIDO
-   volume_som_4 = constrain(volume_som_4, 1, 0); //BAIXAR VOLUME DA AGUA 
+   volume_som_1 = constrain(volume_som_1, 0, 1); //AGUA
+   volume_som_2 = constrain(volume_som_2, 0, 1); //GRILOS 
+   volume_som_3 = constrain(volume_som_3, 0, 1); //LIMPAR PASSAROS RUIDO
+   volume_som_4 = constrain(volume_som_4, 0, 1); //BAIXAR VOLUME DA AGUA 
    
-   volume_som_void = constrain(volume_som_void, 5, 5);
-   volume_som_void_1 = constrain(volume_som_void, 5, 5);
-   volume_som_void_2 = constrain(volume_som_void, 5, 5);
-   volume_som_void_3 = constrain(volume_som_void, 5, 5);
+   volume_som_void = constrain(volume_som_void, 0, 1);
+   volume_som_void_1 = constrain(volume_som_void, 0, 1);
+   volume_som_void_2 = constrain(volume_som_void, 0, 1);
+   volume_som_void_3 = constrain(volume_som_void, 0, 1);
    
    
    som_sensor_1.amp(volume_som_1);

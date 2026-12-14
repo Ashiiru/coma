@@ -6,15 +6,24 @@ int capSensePin = 12;
 class US {
   int trigPin;
   int echoPin;
+  float distSuave;
+  float alpha ;//mais baixo mais suave
+  int maxPasso; //maximo de centimetros que muda por update
+  bool inicializado;
 public:
   int distancia;
 
-  US(int trig, int echo) {
+  US(int trig, int echo, float fatorSuavizacao = 0.2f, int passoMaximo = 0) {
     trigPin = trig;
     echoPin = echo;
+    alpha = fatorSuavizacao;
+    maxPasso = passoMaximo;
+    distSuave = 0.0f;
+    distancia = 0;
+    inicializado = false;
     pinMode(trigPin, OUTPUT);
     pinMode(echoPin, INPUT);
-    distancia = 0;
+  
   }
 
   void update() {
@@ -24,15 +33,39 @@ public:
     delayMicroseconds(10);
     digitalWrite(trigPin, LOW);
 
-    long duracao = pulseIn(echoPin, HIGH);
-    distancia = duracao / 58;  // cm
+    long duracao = pulseIn(echoPin, HIGH, 25000);
+    if (duracao <= 0){
+      return;
+    }
+
+    int leituraAtual = duracao /58;
+
+    if (!inicializado) {
+      distSuave = leituraAtual;
+      distancia = leituraAtual;
+      inicializado = true;
+      return;
+    }
+
+    float alvo = distSuave + alpha * (leituraAtual - distSuave);
+
+    if (maxPasso > 0) {
+      float diferenca = alvo - distSuave;
+      if (diferenca > maxPasso){
+        alvo = distSuave + maxPasso;
+      } else if (diferenca < -maxPasso){
+        alvo = distSuave - maxPasso;
+      }
+    }
+    distSuave = alvo;
+    distancia = (int)round(distSuave);
   }
 };
 
-US sensor1(2, 3);
-US sensor2(4, 5);
-US sensor3(6, 7);
-US sensor4(8, 9);
+US sensor1(2, 3, 0.2f, 8);
+US sensor2(4, 5, 0.2f, 8);
+US sensor3(6, 7, 0.2f, 8);
+US sensor4(8, 9, 0.2f, 8);
 
 void setup() {
 
@@ -118,3 +151,5 @@ void loop() {
   Serial.println(readCapacitivePin(capSensePin));
   
 }   
+
+//https://forum.arduino.cc/t/ultrasonic-sensor-averaging/1156144
