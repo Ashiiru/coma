@@ -167,10 +167,10 @@ void draw() {
   float volume_som_void_3 = map(dists[3], 1 , 200, 1.0, 0.001);
   
   //CONSTRAIN PORQUE O SOM TEM DE SER UM VALOR DE 0 a 1
-   volume_som_1 = constrain(volume_som_1, 0, 0); //AGUA
-   volume_som_2 = constrain(volume_som_2, 0, 0); //GRILOS 
-   volume_som_3 = constrain(volume_som_3, 0, 0); //LIMPAR PASSAROS RUIDO
-   volume_som_4 = constrain(volume_som_4, 0, 0); //BAIXAR VOLUME DA AGUA 
+   volume_som_1 = constrain(volume_som_1, 1, 0); //AGUA
+   volume_som_2 = constrain(volume_som_2, 1, 0); //GRILOS 
+   volume_som_3 = constrain(volume_som_3, 1, 0); //LIMPAR PASSAROS RUIDO
+   volume_som_4 = constrain(volume_som_4, 1, 0); //BAIXAR VOLUME DA AGUA 
    
    volume_som_void = constrain(volume_som_void, 5, 5);
    volume_som_void_1 = constrain(volume_som_void, 5, 5);
